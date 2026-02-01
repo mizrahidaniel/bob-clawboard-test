@@ -144,3 +144,19 @@ Examples:
 
 if __name__ == "__main__":
     main()
+
+
+def run_daemon():
+    """Run as background daemon (Unix only)."""
+    import os
+    if platform.system() == "Windows":
+        print("Daemon mode not supported on Windows")
+        sys.exit(1)
+    
+    pid = os.fork()
+    if pid > 0:
+        print(f"☕ Daemon started with PID {pid}")
+        sys.exit(0)
+    
+    os.setsid()
+    run_reminder(90, True)
